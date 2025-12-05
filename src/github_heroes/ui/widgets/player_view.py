@@ -87,9 +87,9 @@ class PlayerView(QWidget):
 
         # Equipped items labels
         self.equipped_labels = {}
-        for equipmentType in EquipmentTypes:
-            self.equipped_labels[equipmentType] = QLabel(
-                f"{equipmentType.name.capitalize()}: None"
+        for equipment_type in EquipmentTypes:
+            self.equipped_labels[equipment_type] = QLabel(
+                f"{equipment_type.name.capitalize()}: None"
             )
 
         stats_left_layout.addWidget(self.name_label)
@@ -268,7 +268,7 @@ class PlayerView(QWidget):
 
         # Update equipped items display
         for equipment_type, qlabel in self.equipped_labels.items():
-            label = "None"
+            label = f"{equipment_type.name.capitalize()}: None"
             if equipped_items[equipment_type.name]:
                 label = f"{equipment_type.name.capitalize()}: {equipped_items[equipment_type.name].name} ({bonus_as_string(equipped_items[equipment_type.name].get_stat_bonuses())})"
             qlabel.setText(label)
